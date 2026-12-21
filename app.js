@@ -3,7 +3,7 @@
 import { parseVideoInput, isVideoId } from './video-id.js';
 
 const KEY = 'piano-loop:v1'; // localStorage のキー
-const LEN = 5;               // 「今を A」で B を A の何秒後にするか
+const LEN = 5;               // 「ここから」で終了（B）を開始（A）の何秒後にするか
 const STEP = 0.5;            // ±ボタンでずらす秒数
 const GAP = 0.5;             // A と B のあいだの最小の長さ（秒）
 const TICK = 50;             // 再生位置を見る間隔（ミリ秒）
@@ -248,7 +248,7 @@ $('set-b').addEventListener('click', () => {
   const t = r1(cur());
   const a = st.a ?? r1(Math.max(0, t - LEN));
   if (t < a + GAP) {
-    say('B は A より後ろにしてください。');
+    say('終了は開始より後ろにしてください。');
     return;
   }
   st.a = a;
@@ -273,7 +273,7 @@ document.querySelectorAll('.nudge button').forEach((btn) => {
 
 $('loop').addEventListener('click', () => {
   if (!hasRange()) {
-    say('先に「今を A」で区間を決めてください。');
+    say('先に「ここから」で区間を決めてください。');
     return;
   }
   st.loop = !st.loop;
