@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピアノ練習ループ</title>
+<meta name="description" content="YouTube の動画の数秒の区間を、遅い速度で繰り返し再生するピアノ練習用のページ。">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>ピアノ練習ループ</h1>
+  <form id="open-form">
+    <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="YouTube の URL を貼る" aria-label="YouTube の URL">
+    <button id="open" type="submit">読み込む</button>
+  </form>
+</header>
+
+<main>
+  <section id="stage" aria-label="動画">
+    <div id="screen">
+      <div id="player"></div>
+      <p id="placeholder">YouTube の動画の URL を上に貼って、「読み込む」を押してください。</p>
+    </div>
+    <p id="hint" hidden>はじめの 1 回は、動画を直接タップして再生してください。</p>
+    <p id="error" role="alert" hidden></p>
+  </section>
+
+  <section id="controls" aria-label="区間と速度">
+    <div class="ab">
+      <div><span class="tag">A</span><output id="a-time">--:--.-</output></div>
+      <div><span class="tag">B</span><output id="b-time">--:--.-</output></div>
+    </div>
+    <div id="bar" aria-hidden="true"><div id="fill"></div><div id="head"></div></div>
+    <p id="now">いま --:--.-</p>
+
+    <div class="row2">
+      <button id="set-a" type="button" disabled>今を A</button>
+      <button id="set-b" type="button" disabled>今を B</button>
+    </div>
+    <div class="nudge">
+      <span class="tag">A</span>
+      <button type="button" data-w="a" data-d="-1" disabled>-0.5秒</button>
+      <button type="button" data-w="a" data-d="1" disabled>+0.5秒</button>
+    </div>
+    <div class="nudge">
+      <span class="tag">B</span>
+      <button type="button" data-w="b" data-d="-1" disabled>-0.5秒</button>
+      <button type="button" data-w="b" data-d="1" disabled>+0.5秒</button>
+    </div>
+
+    <h2>速度</h2>
+    <div id="rates" class="row4"></div>
+
+    <div class="row2">
+      <button id="loop" type="button" aria-pressed="false" disabled>ループ OFF</button>
+      <button id="to-a" type="button" disabled>A へ戻る</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </section>
+</main>
+
+<section id="lists">
+  <div>
+    <h2>保存した区間</h2>
+    <form id="save-form">
+      <input id="name" type="text" maxlength="40" autocomplete="off"
+        placeholder="区間の名前（例: 右手 1〜4 小節）" aria-label="区間の名前">
+      <button id="save" type="submit" disabled>名前を付けて保存</button>
+    </form>
+    <ul id="sections"></ul>
+    <p id="no-sections" class="empty">この動画の区間はまだありません。</p>
+  </div>
+  <div>
+    <h2>最近の動画</h2>
+    <ul id="recent"></ul>
+    <p id="no-recent" class="empty">まだありません。</p>
+  </div>
+</section>
+
+<footer>
+  動画は YouTube の埋め込みプレーヤーで再生しています。保存した区間と最近の動画は、この端末のブラウザの中だけにあります。
+</footer>
+</body>
+</html>
